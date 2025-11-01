@@ -1,0 +1,345 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #000;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Stars Rising Animation */
+.stars-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    animation: rise 3s linear infinite;
+}
+
+@keyframes rise {
+    0% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0);
+    }
+    10% {
+        opacity: 1;
+        transform: translateY(90vh) scale(1);
+    }
+    90% {
+        opacity: 1;
+        transform: translateY(10vh) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-10vh) scale(0);
+    }
+}
+
+/* Nav */
+.nav {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.logo h1 {
+    color: #fff;
+    font-size: 24px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.nav-links a:hover {
+    color: #00f;
+    animation: intense-pulse 0.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes intense-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.auth-links {
+    display: flex;
+    gap: 10px;
+}
+
+.login-btn, .register-btn {
+    background: #000;
+    color: #fff;
+    border: 1px solid #fff;
+    padding: 8px 16px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    animation: border-glow 2s infinite;
+}
+
+.login-btn:hover, .register-btn:hover {
+    background: #fff;
+    color: #000;
+    border-color: #00f;
+    animation: intense-glow 0.5s infinite;
+}
+
+@keyframes border-glow {
+    0%, 100% { box-shadow: 0 0 5px #fff; }
+    50% { box-shadow: 0 0 20px #fff; }
+}
+
+@keyframes intense-glow {
+    0%, 100% { box-shadow: 0 0 20px #00f; }
+    50% { box-shadow: 0 0 40px #00f; }
+}
+
+.cart {
+    position: relative;
+}
+
+.cart::after {
+    content: '(0)';
+    position: absolute;
+    background: #f00;
+    color: #fff;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    top: -5px;
+    right: -5px;
+    font-size: 12px;
+}
+
+/* Search Section */
+.search-section {
+    padding: 80px 20px 20px;
+}
+
+.search-container {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+}
+
+#search, #category {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #fff;
+    background: #000;
+    color: #fff;
+    border-radius: 5px;
+    transition: border-color 0.3s;
+}
+
+#search:focus, #category:focus {
+    border-color: #00f;
+    outline: none;
+}
+
+.results {
+    margin-top: 10px;
+    color: #fff;
+}
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+.product-card {
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 255, 0.3);
+    animation: intense-hover 0.5s ease-in-out;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes intense-hover {
+    0%, 100% { transform: translateY(-5px); }
+    50% { transform: translateY(-10px) scale(1.05); }
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: 5px;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+.purchase-btn {
+    background: #00f;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: button-pulse 2s infinite;
+}
+
+@keyframes button-pulse {
+    0%, 100% { box-shadow: 0 0 5px #00f; }
+    50% { box-shadow: 0 0 20px #00f, 0 0 30px #00f; }
+}
+
+.purchase-btn:hover {
+    background: #fff;
+    color: #00f;
+    transform: scale(1.1);
+    animation: intense-button 0.5s ease-in-out;
+}
+
+@keyframes intense-button {
+    0%, 100% { transform: scale(1.1); }
+    50% { transform: scale(1.15); }
+}
+
+.price {
+    color: #00f;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background-color: #111;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 400px;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close {
+    color: #fff;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close:hover {
+    color: #00f;
+    animation: intense-close 0.3s ease;
+}
+
+@keyframes intense-close {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.5); }
+}
+
+#quantity {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #fff;
+    background: #000;
+    color: #fff;
+    border-radius: 5px;
+}
+
+.confirm-btn {
+    background: #00f;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.confirm-btn:hover {
+    background: #fff;
+    color: #00f;
+    transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav { flex-direction: column; gap: 10px; }
+    .search-container { flex-direction: column; }
+    .product-grid { grid-template-columns: 1fr; }
+}
